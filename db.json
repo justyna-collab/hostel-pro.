@@ -1,0 +1,747 @@
+{
+  "locations": [
+    {
+      "id": "l1",
+      "name": "HOSTEL - Wyszyńskiego 12",
+      "rooms": [
+        {
+          "id": "r1",
+          "number": "1",
+          "totalBeds": 4
+        },
+        {
+          "id": "r2",
+          "number": "2",
+          "totalBeds": 2,
+          "status": "clean"
+        },
+        {
+          "id": "r3",
+          "number": "3",
+          "totalBeds": 4
+        },
+        {
+          "id": "r4",
+          "number": "4",
+          "totalBeds": 2,
+          "status": "dirty"
+        },
+        {
+          "id": "r5",
+          "number": "5",
+          "totalBeds": 2
+        },
+        {
+          "id": "r6",
+          "number": "6",
+          "totalBeds": 3
+        },
+        {
+          "id": "r7",
+          "number": "7",
+          "totalBeds": 2
+        },
+        {
+          "id": "r8",
+          "number": "8",
+          "totalBeds": 1
+        },
+        {
+          "id": "r9",
+          "number": "9",
+          "totalBeds": 2
+        },
+        {
+          "id": "r10",
+          "number": "10",
+          "totalBeds": 4
+        },
+        {
+          "id": "r11",
+          "number": "11",
+          "totalBeds": 2
+        },
+        {
+          "id": "r12",
+          "number": "12",
+          "totalBeds": 2
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "name": "Wyszyńskiego 12/0 II piętro",
+      "rooms": [
+        {
+          "id": "l2r1",
+          "number": "1",
+          "totalBeds": 2,
+          "features": "1 duże łóżko podwójne",
+          "status": "clean"
+        },
+        {
+          "id": "l2r2",
+          "number": "2",
+          "totalBeds": 3,
+          "features": "Lodówka, TV"
+        },
+        {
+          "id": "l2r3",
+          "number": "3",
+          "totalBeds": 4,
+          "features": "Lodówka"
+        },
+        {
+          "id": "l2r4",
+          "number": "4",
+          "totalBeds": 3,
+          "features": "Balkon"
+        }
+      ]
+    }
+  ],
+  "rentals": [
+    {
+      "id": "17763391775262",
+      "name": "Joanna Stroka - 2 osoby",
+      "locationId": "l1",
+      "roomNumber": "1",
+      "beds": 1,
+      "price": 1950,
+      "deadline": "2026-05-15",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Para od dziewczynki",
+      "paymentHistory": [
+        {
+          "month": "Luty",
+          "note": "3000 (16.02-15.03.)"
+        },
+        {
+          "month": "Marzec",
+          "note": "2300 (15.03-15.04)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "do 15.04   1950 zł zapłacone dnia 15.04"
+        }
+      ],
+      "peopleCount": 2,
+      "nextPaymentDate": "2026-05-15",
+      "nextPaymentAmount": 1950,
+      "phone": "661095871"
+    },
+    {
+      "id": "17763391775263",
+      "name": "Antoni Skubi",
+      "locationId": "l1",
+      "roomNumber": "2",
+      "beds": 1,
+      "price": 950,
+      "deadline": "2026-05-09",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "łysy Pan z Ukrainy, płaci przelewm 10 dnia",
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "850 (10.01-09.02)"
+        },
+        {
+          "month": "Luty",
+          "note": "1250 (10.02-09.02)"
+        },
+        {
+          "month": "Marzec",
+          "note": "1150 zł (10.03-09.04)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "950 (10.04.-09.05)-zaplacone"
+        }
+      ],
+      "peopleCount": 1,
+      "nextPaymentDate": "2026-05-09",
+      "nextPaymentAmount": 950,
+      "phone": "513 195 697"
+    },
+    {
+      "id": "17763391775277",
+      "name": "Lokator z firmy Arrow",
+      "locationId": "l1",
+      "roomNumber": "5",
+      "beds": 1,
+      "price": 950,
+      "deadline": "2026-04-30",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Płacą przelewem. Wyprowadza się 30.04, później pokój będzie wolny.",
+      "phone": "739 621 124",
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "wystawiona FV (01.01-31.01)"
+        },
+        {
+          "month": "Luty",
+          "note": "FV (01.02-29.02)"
+        },
+        {
+          "month": "Marzec",
+          "note": "FV (01.03-31.03)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "FV (01.04-30.04) - 950 zł opłacone"
+        },
+        {
+          "month": "Maj",
+          "note": "od 1 maja pokój będzie wolny, wyprowadza się"
+        }
+      ],
+      "nextPaymentDate": "2026-04-30",
+      "nextPaymentAmount": 950
+    },
+    {
+      "id": "17763391775279",
+      "name": "Mirosław Prus (ćpun)",
+      "locationId": "l1",
+      "roomNumber": "7",
+      "beds": 1,
+      "price": 950,
+      "deadline": "2026-05-10",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "none",
+      "notes": "gotówką 11.03.",
+      "nextPaymentDate": "2026-05-10",
+      "nextPaymentAmount": 950,
+      "paymentHistory": [
+        {
+          "month": "Marzec",
+          "note": "1050 (11.03-10.04)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "10.04 950 zł zaplacone"
+        }
+      ]
+    },
+    {
+      "id": "177633917752710",
+      "name": "Henryk Wiewiórka (na wyłączność)",
+      "locationId": "l1",
+      "roomNumber": "8",
+      "beds": 1,
+      "price": 1400,
+      "deadline": "2026-04-30",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Pokój na wyłączność, gotówka koniec miesiąca",
+      "nextPaymentDate": "2026-04-30",
+      "nextPaymentAmount": 1400,
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "1300 zł (01.02-28.02)"
+        },
+        {
+          "month": "Luty",
+          "note": "1400 (01.03-31.03)"
+        },
+        {
+          "month": "Marzec",
+          "note": "1400 (01.04-30.04)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "nie przyjdzie"
+        }
+      ],
+      "phone": ""
+    },
+    {
+      "id": "177633917752711",
+      "name": "Vladyslav Hrychoronow",
+      "locationId": "l1",
+      "roomNumber": "9",
+      "beds": 1,
+      "price": 950,
+      "deadline": "2026-05-19",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Przelew 20-tego",
+      "nextPaymentDate": "2026-05-19",
+      "nextPaymentAmount": 950,
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "1150 (20.01-19.02)"
+        },
+        {
+          "month": "Luty",
+          "note": "1150 (20.02-19.03)"
+        },
+        {
+          "month": "Marzec",
+          "note": "1000 (20.03-19.04)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "950 zł (20.04 - 19.05) - zapłacone"
+        }
+      ]
+    },
+    {
+      "id": "177633917752714",
+      "name": "Waldek Loske",
+      "locationId": "l1",
+      "roomNumber": "11",
+      "price": 800,
+      "deadline": "2026-05-13",
+      "nextPaymentDate": "2026-05-13",
+      "nextPaymentAmount": 800,
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Powinien płacić więcej, ale ukradziono mu pieniądze z pokoju i będzie musiał dopłacić",
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "1000 (14.01-13.02)"
+        },
+        {
+          "month": "Luty",
+          "note": "900 (14.02-13.03)"
+        },
+        {
+          "month": "Marzec",
+          "note": "800zł ( 14.03-13.04)"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "800zł ( 14.04-15.05) zapłacone"
+        }
+      ]
+    },
+    {
+      "id": "mex_lady_pajmot_1713617610001",
+      "name": "Pani Meksykanka (Firma Pajmot)",
+      "locationId": "l1",
+      "roomNumber": "12",
+      "peopleCount": 1,
+      "price": 1000,
+      "deadline": "2026-05-13",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "none",
+      "notes": "Wystawiamy fakturę na firmę - kaucji nie ma, ale jeśli będą zniszczenia mamy im zgłosić",
+      "moveInDate": "2026-04-14",
+      "nextPaymentDate": "2026-05-13",
+      "nextPaymentAmount": 1000,
+      "paymentHistory": [
+        {
+          "month": "Kwiecień",
+          "note": "1000 zł (14.04-14.05) — opłacone"
+        }
+      ]
+    },
+    {
+      "id": "s_switala_1776344760328",
+      "name": "Sebastian Świtała",
+      "locationId": "l1",
+      "roomNumber": "3",
+      "peopleCount": 1,
+      "price": 950,
+      "deadline": "2026-04-11",
+      "paid": false,
+      "nextPaymentDate": "2026-05-10",
+      "nextPaymentAmount": 950,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "ten z adhd od sprzątania klatek, przyjdzie zapłacić 24.04.2025",
+      "paymentHistory": [
+        {
+          "month": "Kwiecień",
+          "note": "950 zł (11.04-10.05) — do zapłaty"
+        }
+      ],
+      "phone": "736-349-066",
+      "moveInDate": "2026-04-11"
+    },
+    {
+      "id": "r_maziarchuk_1776344760328",
+      "name": "Rusłan Maziarchuk",
+      "locationId": "l1",
+      "roomNumber": "3",
+      "peopleCount": 1,
+      "price": 950,
+      "deadline": "2026-05-14",
+      "paid": true,
+      "nextPaymentDate": "2026-05-14",
+      "nextPaymentAmount": 950,
+      "depositAmount": 200,
+      "depositStatus": "received",
+      "notes": "ten od wymiany wkładki",
+      "paymentHistory": [
+        {
+          "month": "Kwiecień",
+          "note": "950 zł (14.04-13.05) — opłacone"
+        }
+      ],
+      "phone": "730 876 658",
+      "moveInDate": "2026-04-14"
+    },
+    {
+      "id": "m_stoniewska_1776348442881",
+      "name": "Małgorzata Stoniewska (Dawid)",
+      "locationId": "l1",
+      "roomNumber": "4",
+      "peopleCount": 1,
+      "price": 950,
+      "deadline": "2026-05-10",
+      "paid": true,
+      "nextPaymentDate": "2026-05-10",
+      "nextPaymentAmount": 1400,
+      "depositAmount": 200,
+      "depositStatus": "received",
+      "notes": "Nie można nikogo domeldować (bajzel). Od maja nowa kwota: 1400 PLN.\nma opłacone do 10.05 jeśli będzie nadal taki nieporządek - eksmisja",
+      "paymentHistory": [
+        {
+          "month": "Kwiecień",
+          "note": "950 zł (10.04-09.05) — opłacone"
+        }
+      ],
+      "phone": "608693563",
+      "moveInDate": "2026-04-10"
+    },
+    {
+      "id": "17763391775278",
+      "name": "Mariusz Ludwij (na wyłączność)",
+      "locationId": "l1",
+      "roomNumber": "6",
+      "beds": 1,
+      "price": 1500,
+      "deadline": "2026-05-06",
+      "paid": true,
+      "depositAmount": 200,
+      "depositStatus": "received",
+      "notes": "Pokój na wyłączność - nie można nikogo domeldować",
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "2100 (09.01-08.02)"
+        },
+        {
+          "month": "Luty",
+          "note": "800zl/wyprowadzka 03.03."
+        },
+        {
+          "month": "Kwiecień",
+          "note": "1500 (07.04.-06.05)-zaplacone"
+        }
+      ],
+      "nextPaymentDate": "2026-05-06",
+      "nextPaymentAmount": 1500,
+      "phone": "672932674",
+      "peopleCount": 2,
+      "moveInDate": "2024-04-07"
+    },
+    {
+      "id": "mex_pajmot_1713617610000",
+      "name": "Pan Meksykanin (Firma Pajmot)",
+      "locationId": "l1",
+      "roomNumber": "10",
+      "peopleCount": 1,
+      "price": 950,
+      "deadline": "2026-05-13",
+      "paid": true,
+      "depositAmount": 0,
+      "depositStatus": "none",
+      "notes": "Wystawiamy fakturę na firmę - kaucji nie ma, ale jeśli będą zniszczenia mamy im zgłosić",
+      "moveInDate": "2026-04-14",
+      "nextPaymentDate": "2026-05-13",
+      "nextPaymentAmount": 950,
+      "paymentHistory": [
+        {
+          "month": "Kwiecień",
+          "note": "950 zł (14.04-14.05) — opłacone"
+        }
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "id": "177633917752712",
+      "name": "Jacek Teodorowski",
+      "locationId": "l1",
+      "roomNumber": "10",
+      "beds": 2,
+      "price": 1150,
+      "deadline": "2026-04-14",
+      "paid": false,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Gotówka ~20-go, PARAGON IMIENNY, dzieli pokój z bratem",
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "1150 (20.01.-19.02)"
+        },
+        {
+          "month": "Luty",
+          "note": "1000 (20.02-19.03.)"
+        },
+        {
+          "month": "Marzec",
+          "note": "wyprowadzka 20.03."
+        },
+        {
+          "month": "Kwiecień",
+          "note": "Pajmont 950 zł 2 lozka od 14.04 - nie bierzemy kaucji, ewentualne znieszczenia lub zagubienie klucza zgłaszamy agencji"
+        }
+      ],
+      "checkoutDate": "2026-04-16T11:32:57.527Z"
+    },
+    {
+      "id": "177633917752713",
+      "name": "Grzegorz Teodorowski",
+      "locationId": "l1",
+      "roomNumber": "10",
+      "beds": 1,
+      "price": 0,
+      "deadline": "2026-02-06",
+      "paid": false,
+      "depositAmount": 0,
+      "depositStatus": "received",
+      "notes": "Gotówka ~20-go, PARAGON IMIENNY, dzieli pokój z bratem",
+      "paymentHistory": [
+        {
+          "month": "Styczeń",
+          "note": "wyprowadzka 06.02."
+        }
+      ],
+      "checkoutDate": "2026-04-16T11:32:57.527Z"
+    }
+  ],
+  "maintenance": [],
+  "apartments": [
+    {
+      "id": "a1",
+      "address": "ul. Staszica 13/3",
+      "basePrice": 2190,
+      "contractUntil": "2026-10-31",
+      "notes": "",
+      "currentTenant": null,
+      "tenantHistory": [
+        {
+          "name": "Lokator umowy 13/3",
+          "phone": "",
+          "since": "2024-01-01",
+          "end": "2026-04-24"
+        }
+      ],
+      "yearlyPayments": {
+        "2026": {
+          "Styczeń": {
+            "amount": 2190,
+            "paid": true
+          },
+          "Luty": {
+            "amount": 2190,
+            "paid": true
+          },
+          "Marzec": {
+            "amount": 2190,
+            "paid": true
+          },
+          "Kwiecień": {
+            "amount": 2190,
+            "paid": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "address": "ul. Daszyńskiego",
+      "basePrice": 2215,
+      "contractUntil": "",
+      "notes": "Czynsz + woda i prąd wg liczników",
+      "currentTenant": {
+        "name": "Lokator Daszyńskiego",
+        "phone": "",
+        "since": "2024-01-01"
+      },
+      "tenantHistory": [],
+      "yearlyPayments": {
+        "2026": {
+          "Styczeń": {
+            "amount": 3994,
+            "paid": true
+          },
+          "Luty": {
+            "amount": 2817.5,
+            "paid": true
+          },
+          "Marzec": {
+            "amount": 2722.5,
+            "paid": true
+          },
+          "Kwiecień": {
+            "amount": 2702.5,
+            "paid": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "address": "ul. Graniczna",
+      "basePrice": 2615,
+      "contractUntil": "",
+      "notes": "",
+      "currentTenant": {
+        "name": "Lokator Graniczna",
+        "phone": "",
+        "since": "2024-01-01"
+      },
+      "tenantHistory": [],
+      "yearlyPayments": {
+        "2026": {
+          "Styczeń": {
+            "amount": 2615,
+            "paid": true
+          },
+          "Luty": {
+            "amount": 2615,
+            "paid": true
+          },
+          "Marzec": {
+            "amount": 2615,
+            "paid": true
+          },
+          "Kwiecień": {
+            "amount": 2615,
+            "paid": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "address": "ul. Sikorskiego",
+      "basePrice": 1750,
+      "contractUntil": "",
+      "notes": "",
+      "currentTenant": {
+        "name": "Lokator Sikorskiego",
+        "phone": "",
+        "since": "2024-01-01"
+      },
+      "tenantHistory": [],
+      "yearlyPayments": {
+        "2026": {
+          "Styczeń": {
+            "amount": 1750,
+            "paid": true
+          },
+          "Luty": {
+            "amount": 1750,
+            "paid": true
+          },
+          "Marzec": {
+            "amount": 1750,
+            "paid": true
+          },
+          "Kwiecień": {
+            "amount": 1750,
+            "paid": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "address": "ul. Szobiszowicka",
+      "basePrice": 2010,
+      "contractUntil": "2027-03-31",
+      "notes": "",
+      "currentTenant": {
+        "name": "Lokator Szobiszowicka",
+        "phone": "",
+        "since": "2024-01-01"
+      },
+      "tenantHistory": [],
+      "yearlyPayments": {
+        "2026": {
+          "Styczeń": {
+            "amount": 2010,
+            "paid": true
+          },
+          "Luty": {
+            "amount": 2010,
+            "paid": true
+          },
+          "Marzec": {
+            "amount": 2010,
+            "paid": true
+          },
+          "Kwiecień": {
+            "amount": 2010,
+            "paid": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a6",
+      "address": "ul. Jodłowa",
+      "basePrice": 2000,
+      "contractUntil": "2026-06-30",
+      "notes": "Prywatnie",
+      "currentTenant": {
+        "name": "Lokator Jodłowa",
+        "phone": "",
+        "since": "2024-01-01"
+      },
+      "tenantHistory": [],
+      "yearlyPayments": {
+        "2026": {
+          "Styczeń": {
+            "amount": 2000,
+            "paid": true
+          },
+          "Luty": {
+            "amount": 2000,
+            "paid": true
+          },
+          "Marzec": {
+            "amount": 2000,
+            "paid": true
+          },
+          "Kwiecień": {
+            "amount": 2000,
+            "paid": false
+          }
+        }
+      }
+    },
+    {
+      "id": "a7",
+      "address": "ul. Zwycięstwa 34/5",
+      "basePrice": 0,
+      "totalBeds": 18,
+      "contractUntil": "",
+      "notes": "Czyste, wolne",
+      "currentTenant": null,
+      "tenantHistory": [],
+      "yearlyPayments": {}
+    }
+  ]
+}
