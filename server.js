@@ -159,5 +159,4 @@ if (fs.existsSync(DIST_PATH)) {
 
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Cloud-ready server running on port ${PORT}`);
-});{PORT}`);
 });

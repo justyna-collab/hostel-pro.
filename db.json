@@ -358,10 +358,10 @@
       "roomNumber": "3",
       "peopleCount": 1,
       "price": 950,
-      "deadline": "2026-04-11",
-      "paid": false,
-      "nextPaymentDate": "2026-05-10",
-      "nextPaymentAmount": 950,
+      "deadline": "2026-05-10",
+      "paid": true,
+      "nextPaymentDate": "",
+      "nextPaymentAmount": "",
       "depositAmount": 0,
       "depositStatus": "received",
       "notes": "ten z adhd od sprzątania klatek, przyjdzie zapłacić 24.04.2025",
@@ -369,6 +369,10 @@
         {
           "month": "Kwiecień",
           "note": "950 zł (11.04-10.05) — do zapłaty"
+        },
+        {
+          "month": "Kwiecień",
+          "note": "950 zł — opłacone 24.04.2026"
         }
       ],
       "phone": "736-349-066",
