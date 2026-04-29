@@ -215,12 +215,24 @@ const App = () => {
 
   const calculateNextCycleDate = (dateStr) => {
     if (!dateStr) return '';
-    const d = new Date(dateStr);
-    // Add one month
-    d.setMonth(d.getMonth() + 1);
-    // Subtract one day
-    d.setDate(d.getDate() - 1);
-    return d.toISOString().split('T')[0];
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const isLastDay = new Date(year, month, 0).getDate() === day;
+    
+    let nextMonth = month;
+    let nextYear = year;
+    if (nextMonth > 11) {
+       nextMonth = 0;
+       nextYear++;
+    }
+    
+    const nextMonthLastDay = new Date(nextYear, nextMonth + 1, 0).getDate();
+    const nextDay = isLastDay ? nextMonthLastDay : Math.min(day, nextMonthLastDay);
+    
+    const nextDate = new Date(nextYear, nextMonth, nextDay);
+    const yyyy = nextDate.getFullYear();
+    const mm = String(nextDate.getMonth() + 1).padStart(2, '0');
+    const dd = String(nextDate.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
   };
 
   const fmtDate = (d) => {
@@ -470,7 +482,7 @@ const App = () => {
                     return (
                       <td key={i} className={`cal-cell ${activeRental ? 'occ' : ''}`}>
                         {activeRental && (
-                          <div className={`cal-segment ${activeRental.paid ? 'paid' : 'unpaid'}`} title={`${activeRental.name}: do ${fmtDate(activeRental.deadline)}`}>
+                          <div className={`cal-segment ${activeRental.paid ? 'paid' : (isOverdue(activeRental.deadline, activeRental.paid) ? 'unpaid' : 'pending')}`} title={`${activeRental.name}: do ${fmtDate(activeRental.deadline)}`}>
                             {activeRental.name.split(' ')[0]}
                           </div>
                         )}
@@ -482,7 +494,7 @@ const App = () => {
             </tbody>
           </table>
         </div>
-        <div className="apt-hint">Wskazówka: Kolory pokazują opłacone (zielony) i nieopłacone (czerwony) pobyty.</div>
+        <div className="apt-hint">Wskazówka: Kolory pokazują opłacone (zielony), nadchodzące (żółty) i zaległe (czerwony) pobyty.</div>
       </div>
     );
   };
