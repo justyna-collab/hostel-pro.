@@ -21,6 +21,14 @@ const App = () => {
   const [selectedLocationId, setSelectedLocationId] = useState('l1');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear().toString());
+  const [showAptEditForm, setShowAptEditForm] = useState(false);
+  const [editingApt, setEditingApt] = useState(null);
+  const [showIssueEditForm, setShowIssueEditForm] = useState(false);
+  const [editingIssue, setEditingIssue] = useState(null);
+  const [showAddRoomForm, setShowAddRoomForm] = useState(false);
+  const [newRoom, setNewRoom] = useState({ number: '', totalBeds: 1, status: 'clean', features: '' });
+  const [showAddAptForm, setShowAddAptForm] = useState(false);
+  const [newApt, setNewApt] = useState({ address: '', basePrice: '', contractUntil: '' });
 
   useEffect(() => { 
     fetchData(); // Initial load
@@ -28,13 +36,13 @@ const App = () => {
     // Polling every 5 seconds to keep all colleagues in sync
     const interval = setInterval(() => {
       // Only fetch if no modal is open (to avoid interrupting user input)
-      if (!showAddForm && !showEditForm && !showIssueForm) {
+      if (!showAddForm && !showEditForm && !showIssueForm && !showAptEditForm && !showIssueEditForm && !showAddRoomForm && !showAddAptForm) {
         fetchData();
       }
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [showAddForm, showEditForm, showIssueForm]);
+  }, [showAddForm, showEditForm, showIssueForm, showAptEditForm, showIssueEditForm, showAddRoomForm, showAddAptForm]);
 
   const fetchData = async () => {
     try {
@@ -197,6 +205,34 @@ const App = () => {
   const handleDeleteIssue = async (id) => {
     if (!window.confirm("Usunąć zgłoszenie?")) return;
     await fetch(`${API}/maintenance/${id}`, { method: 'DELETE' });
+    fetchData();
+  };
+
+  const handleEditIssueSave = async (e) => {
+    e.preventDefault();
+    await apiPut(`${API}/maintenance/${editingIssue.id}`, editingIssue);
+    setShowIssueEditForm(false);
+  };
+
+  const handleAddRoom = async (e) => {
+    e.preventDefault();
+    await fetch(`${API}/rooms`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...newRoom, locationId: selectedLocationId })
+    });
+    setShowAddRoomForm(false);
+    setNewRoom({ number: '', totalBeds: 1, status: 'clean', features: '' });
+    fetchData();
+  };
+
+  const handleAddApt = async (e) => {
+    e.preventDefault();
+    await fetch(`${API}/apartments`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newApt)
+    });
+    setShowAddAptForm(false);
+    setNewApt({ address: '', basePrice: '', contractUntil: '' });
     fetchData();
   };
 
@@ -561,6 +597,12 @@ const App = () => {
   };
 
   // ═══ APARTMENTS ═══
+  const handleSaveApt = async (e) => {
+    e.preventDefault();
+    await apiPut(`${API}/apartments/${editingApt.id}`, editingApt);
+    setShowAptEditForm(false);
+  };
+
   const handleUpdateApartmentPayment = async (apt, month, current) => {
     const amount = window.prompt(`Kwota za ${month} ${selectedYear} (${apt.address}):`, current.amount || apt.basePrice);
     if (amount === null) return;
@@ -624,11 +666,14 @@ const App = () => {
       <div className="apt-wrap">
         <div className="apt-header-top">
           <h2 className="sec-title">🏠 Zarządzanie Mieszkaniami (Całość)</h2>
-          <div className="year-sel">
-            <span className="ys-lbl">Rok rozliczeniowy:</span>
-            {years.map(y => (
-              <button key={y} className={`ys-btn ${selectedYear === y ? 'active' : ''}`} onClick={() => setSelectedYear(y)}>{y}</button>
-            ))}
+          <div style={{display: 'flex', gap: '15px', alignItems: 'center'}}>
+            <button className="primary-btn" onClick={() => setShowAddAptForm(true)}>+ Dodaj mieszkanie</button>
+            <div className="year-sel">
+              <span className="ys-lbl">Rok rozliczeniowy:</span>
+              {years.map(y => (
+                <button key={y} className={`ys-btn ${selectedYear === y ? 'active' : ''}`} onClick={() => setSelectedYear(y)}>{y}</button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -644,6 +689,7 @@ const App = () => {
                         <div className="ati-main">
                           <span className="ati-name">👤 {apt.currentTenant.name}</span>
                           {apt.currentTenant.deposit > 0 && <span className="ati-dep">💰 Kaucja: {apt.currentTenant.deposit} zł</span>}
+                          <button className="edit-apt-btn" onClick={() => { setEditingApt({...apt}); setShowAptEditForm(true); }} title="Edytuj dane" style={{marginLeft: '10px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2em'}}>✏️</button>
                         </div>
                         <button className="ati-out-btn" onClick={() => handleApartmentCheckout(apt)}>Wymelduj</button>
                       </div>
@@ -710,6 +756,7 @@ const App = () => {
             <div className="mc-head">
               <span className={`m-badge ${m.priority}`}>{m.priority === 'high' ? 'PILNE' : m.priority === 'medium' ? 'Ważne' : 'Niskie'}</span>
               <span className="mc-room">Pokój {m.roomNumber || 'Wspólne'}</span>
+              <button onClick={() => { setEditingIssue({...m}); setShowIssueEditForm(true); }} title="Edytuj treść" style={{marginLeft: 'auto', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2em'}}>✏️</button>
             </div>
             <h3 className="mc-title">{m.title}</h3>
             <p className="mc-desc">{m.description}</p>
@@ -752,20 +799,23 @@ const App = () => {
       <main className="main">
         {activeTab === 'current' && (
           <>
-            <div className="location-switcher">
-              {locations.map(l => (
-                <button 
-                  key={l.id} 
-                  className={`loc-tab ${selectedLocationId === l.id ? 'active' : ''}`}
-                  onClick={() => setSelectedLocationId(l.id)}
-                >
-                  <span className="loc-icon">📍</span>
-                  <div className="loc-info">
-                    <span className="loc-name">{l.name}</span>
-                    <span className="loc-count">{l.rooms.length} pokoi</span>
-                  </div>
-                </button>
-              ))}
+            <div className="location-switcher" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <div style={{display: 'flex', gap: '10px'}}>
+                {locations.map(l => (
+                  <button 
+                    key={l.id} 
+                    className={`loc-tab ${selectedLocationId === l.id ? 'active' : ''}`}
+                    onClick={() => setSelectedLocationId(l.id)}
+                  >
+                    <span className="loc-icon">📍</span>
+                    <div className="loc-info">
+                      <span className="loc-name">{l.name}</span>
+                      <span className="loc-count">{l.rooms.length} pokoi</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+              <button className="primary-btn" onClick={() => setShowAddRoomForm(true)}>+ Dodaj pokój</button>
             </div>
             <div className="grid-4">{currentRooms.map(room => renderRoomCards(room))}</div>
           </>
@@ -821,6 +871,8 @@ const App = () => {
                   options={currentLoc.rooms.map(r => ({ v: r.number, l: `Pokój ${r.number}` }))} />
                 <Field label="Kwota (PLN) *" type="number" value={newGuest.price} onChange={v => setNewGuest({...newGuest, price: v})} required />
                 <Field label="Termin płatności *" type="date" value={newGuest.deadline} onChange={v => setNewGuest({...newGuest, deadline: v})} required />
+                <Field label="Data wprowadzenia" type="date" value={newGuest.moveInDate} onChange={v => setNewGuest({...newGuest, moveInDate: v})} />
+                <Field label="Kaucja (PLN)" type="number" value={newGuest.depositAmount} onChange={v => setNewGuest({...newGuest, depositAmount: v})} />
                 <Field label="Nr telefonu" type="tel" value={newGuest.phone} onChange={v => setNewGuest({...newGuest, phone: v})} />
                 <Field label="Liczba osób" type="number" value={newGuest.peopleCount} onChange={v => setNewGuest({...newGuest, peopleCount: v})} />
                 <Field label="Notatki" type="textarea" value={newGuest.notes} onChange={v => setNewGuest({...newGuest, notes: v})} span2 />
@@ -837,12 +889,18 @@ const App = () => {
             <div className="m-head"><h2>Edytuj: {editingGuest.name}</h2><button className="m-close" onClick={() => setShowEditForm(false)}>✕</button></div>
             <form onSubmit={handleUpdateGuest} className="m-form">
               <div className="fg">
-                <Field label="Imię i Nazwisko" value={editingGuest.name} onChange={v => setEditingGuest({...editingGuest, name: v})} required />
-                <Field label="Kwota (PLN)" type="number" value={editingGuest.price} onChange={v => setEditingGuest({...editingGuest, price: v})} required />
-                <Field label="Termin" type="date" value={editingGuest.deadline} onChange={v => setEditingGuest({...editingGuest, deadline: v})} required />
-                <Field label="Następna kwota" type="number" value={editingGuest.nextPaymentAmount || ''} onChange={v => setEditingGuest({...editingGuest, nextPaymentAmount: v})} />
+                <Field label="Imię i Nazwisko *" value={editingGuest.name || ''} onChange={v => setEditingGuest({...editingGuest, name: v})} required />
+                <Field label="Pokój" type="select" value={editingGuest.roomNumber || ''} onChange={v => setEditingGuest({...editingGuest, roomNumber: v})}
+                  options={currentLoc.rooms.map(r => ({ v: r.number, l: `Pokój ${r.number}` }))} />
+                <Field label="Kwota (PLN) *" type="number" value={editingGuest.price || ''} onChange={v => setEditingGuest({...editingGuest, price: v})} required />
+                <Field label="Termin płatności *" type="date" value={editingGuest.deadline || ''} onChange={v => setEditingGuest({...editingGuest, deadline: v})} required />
+                <Field label="Następna kwota (PLN)" type="number" value={editingGuest.nextPaymentAmount || ''} onChange={v => setEditingGuest({...editingGuest, nextPaymentAmount: v})} />
                 <Field label="Następny termin" type="date" value={editingGuest.nextPaymentDate || ''} 
                   onChange={v => setEditingGuest({...editingGuest, nextPaymentDate: v, deadline: v})} />
+                <Field label="Data wprowadzenia" type="date" value={editingGuest.moveInDate || ''} onChange={v => setEditingGuest({...editingGuest, moveInDate: v})} />
+                <Field label="Kaucja (PLN)" type="number" value={editingGuest.depositAmount || ''} onChange={v => setEditingGuest({...editingGuest, depositAmount: v})} />
+                <Field label="Nr telefonu" type="tel" value={editingGuest.phone || ''} onChange={v => setEditingGuest({...editingGuest, phone: v})} />
+                <Field label="Liczba osób" type="number" value={editingGuest.peopleCount || ''} onChange={v => setEditingGuest({...editingGuest, peopleCount: v})} />
                 <Field label="Notatki" type="textarea" value={editingGuest.notes || ''} onChange={v => setEditingGuest({...editingGuest, notes: v})} span2 />
               </div>
               <div className="m-foot"><button type="submit" className="primary-btn">Zapisz</button></div>
@@ -877,6 +935,87 @@ const App = () => {
               <div className="m-foot">
                 <button type="submit" className="primary-btn">Zapisz zmiany</button>
               </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ═══ APARTMENT EDIT MODAL ═══ */}
+      {showAptEditForm && editingApt && (
+        <div className="overlay" onClick={() => setShowAptEditForm(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="m-head"><h2>Edytuj: {editingApt.address}</h2><button className="m-close" onClick={() => setShowAptEditForm(false)}>✕</button></div>
+            <form onSubmit={handleSaveApt} className="m-form">
+              <div className="fg">
+                <Field label="Adres / Nazwa" value={editingApt.address || ''} onChange={v => setEditingApt({...editingApt, address: v})} required />
+                <Field label="Cena bazowa (PLN)" type="number" value={editingApt.basePrice || ''} onChange={v => setEditingApt({...editingApt, basePrice: v})} required />
+                <Field label="Umowa do" type="date" value={editingApt.contractUntil || ''} onChange={v => setEditingApt({...editingApt, contractUntil: v})} />
+                
+                {editingApt.currentTenant && (
+                  <>
+                    <Field label="Imię i nazwisko najemcy" value={editingApt.currentTenant.name || ''} 
+                      onChange={v => setEditingApt({...editingApt, currentTenant: {...editingApt.currentTenant, name: v}})} required />
+                    <Field label="Data wprowadzenia" type="date" value={editingApt.currentTenant.since || ''} 
+                      onChange={v => setEditingApt({...editingApt, currentTenant: {...editingApt.currentTenant, since: v}})} />
+                    <Field label="Kaucja (PLN)" type="number" value={editingApt.currentTenant.deposit || ''} 
+                      onChange={v => setEditingApt({...editingApt, currentTenant: {...editingApt.currentTenant, deposit: v}})} />
+                    <Field label="Nr telefonu" type="tel" value={editingApt.currentTenant.phone || ''} 
+                      onChange={v => setEditingApt({...editingApt, currentTenant: {...editingApt.currentTenant, phone: v}})} />
+                  </>
+                )}
+              </div>
+              <div className="m-foot"><button type="submit" className="primary-btn">Zapisz</button></div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ═══ NEW MODALS (MAINTENANCE EDIT, ADD ROOM, ADD APT) ═══ */}
+      {showIssueEditForm && editingIssue && (
+        <div className="overlay" onClick={() => setShowIssueEditForm(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="m-head"><h2>Edytuj usterkę</h2><button className="m-close" onClick={() => setShowIssueEditForm(false)}>✕</button></div>
+            <form onSubmit={handleEditIssueSave} className="m-form">
+              <div className="fg">
+                <Field label="Tytuł usterki *" value={editingIssue.title} onChange={v => setEditingIssue({...editingIssue, title: v})} required />
+                <Field label="Pokój (puste = wspólne)" value={editingIssue.roomNumber} onChange={v => setEditingIssue({...editingIssue, roomNumber: v})} />
+                <Field label="Opis" type="textarea" value={editingIssue.description} onChange={v => setEditingIssue({...editingIssue, description: v})} span2 />
+                <Field label="Priorytet" type="select" value={editingIssue.priority} onChange={v => setEditingIssue({...editingIssue, priority: v})}
+                  options={[{v:'low',l:'Niski'},{v:'medium',l:'Ważne'},{v:'high',l:'PILNE'}]} />
+              </div>
+              <div className="m-foot"><button type="submit" className="primary-btn">Zapisz</button></div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showAddRoomForm && (
+        <div className="overlay" onClick={() => setShowAddRoomForm(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="m-head"><h2>Dodaj nowy pokój</h2><button className="m-close" onClick={() => setShowAddRoomForm(false)}>✕</button></div>
+            <form onSubmit={handleAddRoom} className="m-form">
+              <div className="fg">
+                <Field label="Numer/Nazwa pokoju *" value={newRoom.number} onChange={v => setNewRoom({...newRoom, number: v})} required />
+                <Field label="Pojemność (liczba łóżek) *" type="number" value={newRoom.totalBeds} onChange={v => setNewRoom({...newRoom, totalBeds: parseInt(v) || 1})} required />
+                <Field label="Wyposażenie" type="textarea" value={newRoom.features} onChange={v => setNewRoom({...newRoom, features: v})} span2 />
+              </div>
+              <div className="m-foot"><button type="submit" className="primary-btn">Dodaj pokój</button></div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showAddAptForm && (
+        <div className="overlay" onClick={() => setShowAddAptForm(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="m-head"><h2>Dodaj nowe mieszkanie</h2><button className="m-close" onClick={() => setShowAddAptForm(false)}>✕</button></div>
+            <form onSubmit={handleAddApt} className="m-form">
+              <div className="fg">
+                <Field label="Adres / Nazwa *" value={newApt.address} onChange={v => setNewApt({...newApt, address: v})} required />
+                <Field label="Cena bazowa (PLN) *" type="number" value={newApt.basePrice} onChange={v => setNewApt({...newApt, basePrice: v})} required />
+                <Field label="Umowa do" type="date" value={newApt.contractUntil} onChange={v => setNewApt({...newApt, contractUntil: v})} />
+              </div>
+              <div className="m-foot"><button type="submit" className="primary-btn">Dodaj mieszkanie</button></div>
             </form>
           </div>
         </div>
