@@ -29,6 +29,8 @@ const App = () => {
   const [newRoom, setNewRoom] = useState({ number: '', totalBeds: 1, status: 'clean', features: '' });
   const [showAddAptForm, setShowAddAptForm] = useState(false);
   const [newApt, setNewApt] = useState({ address: '', basePrice: '', contractUntil: '' });
+  const [showMoveForm, setShowMoveForm] = useState(false);
+  const [movingGuest, setMovingGuest] = useState(null);
 
   useEffect(() => { 
     fetchData(); // Initial load
@@ -163,6 +165,34 @@ const App = () => {
     e.preventDefault();
     await apiPut(`${API}/rentals/${editingGuest.id}`, editingGuest);
     setShowEditForm(false);
+  };
+
+  const handleMoveGuest = async (e) => {
+    e.preventDefault();
+    if (!movingGuest.roomNumber) {
+      alert("Wybierz pokój docelowy");
+      return;
+    }
+    
+    // Safety check: is the room already full?
+    const room = locations.find(l => l.id === movingGuest.locationId)?.rooms.find(r => r.number === movingGuest.roomNumber);
+    const roomRentals = data.rentals.filter(r => r.roomNumber === movingGuest.roomNumber && r.locationId === movingGuest.locationId && r.id !== movingGuest.id);
+    const currentOcc = roomRentals.reduce((s, r) => s + (parseInt(r.peopleCount) || 1), 0);
+    const capacity = room?.totalBeds || 0;
+    const guestCount = parseInt(movingGuest.peopleCount) || 1;
+
+    if (currentOcc + guestCount > capacity) {
+      if (!window.confirm(`Uwaga: W pokoju ${movingGuest.roomNumber} nie ma wystarczającej liczby wolnych łóżek (${currentOcc + guestCount}/${capacity}). Kontynuować mimo to?`)) {
+        return;
+      }
+    }
+
+    await apiPut(`${API}/rentals/${movingGuest.id}`, { 
+      locationId: movingGuest.locationId, 
+      roomNumber: movingGuest.roomNumber 
+    });
+    setShowMoveForm(false);
+    setMovingGuest(null);
   };
 
   const handleCycleRoomStatus = async (room, e) => {
@@ -440,6 +470,7 @@ const App = () => {
                       </div>
 
                       <div className="t-actions">
+                        <button className="act-btn move" onClick={() => { setMovingGuest({...r}); setShowMoveForm(true); }}>✈️ Przenieś</button>
                         <button className="act-btn edit" onClick={() => { setEditingGuest({...r}); setShowEditForm(true); }}>✏️ Edytuj</button>
                         <button className="act-btn out" onClick={() => handleCheckout(r.id)}>🚪 Wymelduj</button>
                       </div>
@@ -1016,6 +1047,49 @@ const App = () => {
                 <Field label="Umowa do" type="date" value={newApt.contractUntil} onChange={v => setNewApt({...newApt, contractUntil: v})} />
               </div>
               <div className="m-foot"><button type="submit" className="primary-btn">Dodaj mieszkanie</button></div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showMoveForm && movingGuest && (
+        <div className="overlay" onClick={() => { setShowMoveForm(false); setMovingGuest(null); }}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="m-head">
+              <h2>Przenieś gościa: {movingGuest.name}</h2>
+              <button className="m-close" onClick={() => { setShowMoveForm(false); setMovingGuest(null); }}>✕</button>
+            </div>
+            <div className="m-info-box" style={{marginBottom: '20px', padding: '10px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px'}}>
+              Zmień pokój lokatora bez zmiany terminów płatności i historii.
+            </div>
+            <form onSubmit={handleMoveGuest} className="m-form">
+              <div className="fg">
+                <Field 
+                  label="Budynek docelowy" 
+                  type="select" 
+                  value={movingGuest.locationId} 
+                  onChange={v => {
+                    const firstRoom = locations.find(l => l.id === v)?.rooms[0]?.number || '';
+                    setMovingGuest({...movingGuest, locationId: v, roomNumber: firstRoom});
+                  }}
+                  options={locations.map(l => ({ v: l.id, l: l.name }))} 
+                />
+                <Field 
+                  label="Pokój docelowy" 
+                  type="select" 
+                  value={movingGuest.roomNumber} 
+                  onChange={v => setMovingGuest({...movingGuest, roomNumber: v})}
+                  options={(locations.find(l => l.id === movingGuest.locationId)?.rooms || []).map(r => {
+                    const roomRentals = data.rentals.filter(rt => rt.roomNumber === r.number && rt.locationId === movingGuest.locationId && rt.id !== movingGuest.id);
+                    const occ = roomRentals.reduce((s, rt) => s + (parseInt(rt.peopleCount) || 1), 0);
+                    const cap = r.totalBeds || 0;
+                    return { v: r.number, l: `Pokój ${r.number} (${occ}/${cap} os.)` };
+                  })} 
+                />
+              </div>
+              <div className="m-foot" style={{marginTop: '20px'}}>
+                <button type="submit" className="primary-btn" style={{width: '100%'}}>Potwierdź przeniesienie</button>
+              </div>
             </form>
           </div>
         </div>

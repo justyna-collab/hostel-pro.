@@ -206,6 +206,7 @@ body::before{content:'';position:fixed;top:-20vh;left:40%;width:60vw;height:40vh
 .act-btn{background:var(--s2);border:1px solid var(--bdr);color:var(--tx2);padding:0.3rem 0.6rem;border-radius:var(--rx);font-size:0.68rem;font-weight:600;cursor:pointer;font-family:inherit;transition:var(--ease);flex:1;text-align:center}
 .act-btn:hover{background:var(--s3);color:var(--txb)}
 .act-btn.edit:hover{color:var(--amber);border-color:rgba(252,211,77,0.2)}
+.act-btn.move:hover{color:var(--sky);border-color:rgba(103,232,249,0.2)}
 .act-btn.out:hover{color:var(--coral);border-color:rgba(251,113,133,0.2)}
 
 /* Vacant */
